@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng thời trang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="listProducts()">
+    <header class="site-header">
+        <a class="brand" href="#home">Shop quần áo</a>
+        <nav class="navigation" aria-label="Điều hướng sản phẩm">
+            <button class="nav-link active" type="button" onclick="showProducts('all', this)">Trang chủ</button>
+            <button class="nav-link" type="button" onclick="showProducts('women', this)">Thời trang nữ</button>
+            <button class="nav-link" type="button" onclick="showProducts('men', this)">Thời trang nam</button>
+        </nav>
+        <form id="searchForm" class="search-form" onsubmit="searchProducts(); return false;">
+            <input id="searchInput" type="search" placeholder="Tìm kiếm ..." aria-label="Tìm kiếm sản phẩm">
+            <button type="submit">Tìm kiếm</button>
+        </form>
+    </header>
+
+    <main class="container">
+        <section id="womenSection" class="fashion-section">
+            <h1>THỜI TRANG NỮ</h1>
+            <div id="womenProducts" class="product-list" aria-label="Sản phẩm thời trang nữ"></div>
+        </section>
+
+        <section id="menSection" class="fashion-section">
+            <h1>THỜI TRANG NAM</h1>
+            <div id="menProducts" class="product-list" aria-label="Sản phẩm thời trang nam"></div>
+        </section>
+        <p id="emptyMessage" class="empty-message" hidden>Không tìm thấy sản phẩm phù hợp.</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

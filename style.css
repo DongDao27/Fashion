@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6f8;
+    color: #202124;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    min-height: 86px;
+    padding: 14px max(16px, calc((100% - 1440px) / 2));
+    background: #fff;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 10%);
+}
+
+.brand {
+    flex: 0 0 auto;
+    color: #202124;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navigation { display: flex; gap: 12px; }
+
+.nav-link {
+    padding: 9px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #5f6368;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.nav-link:hover, .nav-link.active { color: #a32929; border-bottom-color: #a32929; }
+
+.search-form { display: flex; gap: 8px; margin-left: auto; }
+
+.search-form input {
+    width: 220px;
+    height: 42px;
+    margin: 0;
+    padding: 7px 10px;
+    border: 1px solid #cfd4da;
+    border-radius: 4px;
+    font: 16px Arial, Helvetica, sans-serif;
+}
+
+.search-form button {
+    padding: 8px 14px;
+    border: 1px solid #a32929;
+    border-radius: 4px;
+    background: #fff;
+    color: #a32929;
+    cursor: pointer;
+    font: 16px Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(1440px, calc(100% - 32px));
+    margin: 32px auto 48px;
+}
+
+h1 {
+    margin: 32px 0 16px;
+    font-size: 28px;
+}
+
+.fashion-section + .fashion-section { margin-top: 40px; }
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    overflow: hidden;
+    border: 1px solid #dfe3e8;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgb(0 0 0 / 8%);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    background: #e9ecef;
+}
+
+.product-info {
+    padding: 18px 20px 22px;
+}
+
+.product-name {
+    min-height: 44px;
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.product-price {
+    margin: 0 0 20px;
+    color: #5f6368;
+    font-size: 17px;
+}
+
+.old-price {
+    margin-left: 18px;
+    color: #777;
+    text-decoration: line-through;
+}
+
+.buy-button {
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.fashion-women .buy-button { background: #dc3545; }
+.fashion-women .buy-button:hover { background: #bb2d3b; }
+.fashion-men .buy-button { background: #0d6efd; }
+.fashion-men .buy-button:hover { background: #0b5ed7; }
+
+.empty-message { font-size: 18px; text-align: center; }
+
+@media (max-width: 950px) {
+    .site-header { flex-wrap: wrap; gap: 12px 20px; }
+    .search-form { margin-left: 0; }
+    .product-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+    .container { width: min(100% - 24px, 1440px); margin-top: 24px; }
+    .site-header { align-items: flex-start; flex-direction: column; }
+    .navigation { width: 100%; }
+    .search-form, .search-form input { width: 100%; }
+    .product-list { grid-template-columns: 1fr; }
+    .product-card img { height: 400px; }
+}
